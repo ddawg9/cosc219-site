@@ -20,67 +20,67 @@ Copy the block as many times as you need.
 
 ## Fault 2
 
-**Symptom**
+**Symptom**: The search input had no label.
 
-**How I found it**
+**How I found it**: I was analysing each line and saw the placeholder, which made me realise it needed a label.
 
-**Cause**
+**Cause**: A placeholder does not mean it can replace a proper label.
 
-**Fix**
+**Fix**: added a label for for the search input.
 
-**Lecture**
+**Lecture** add after
 
 
 ## Fault 3
 
-**Symptom**
+**Symptom**: On a smaller screen the search input can overflow.
 
-**How I found it**
+**How I found it**: I opened the site and tested it on smaller screen sizes. 
 
-**Cause**
+**Cause**: The defaulted content-box add padding and borders.
 
-**Fix**
+**Fix**: Applied a border-box to all elements.
 
-**Lecture**
+**Lecture:** Lecture 4
 
 
 ## Fault 4
 
-**Symptom**
+**Symptom**: Pressing tab did not show which thing was selected.
 
-**How I found it**
+**How I found it**: I navigated the page without a mouse.
 
-**Cause**
+**Cause: The css removed it.**
 
-**Fix**
+**Fix: Added a visible focus outline.**
 
-**Lecture**
+**Lecture**: Lecture 4
 
 
 ## Fault 5
 
-**Symptom**
+**Symptom**: The filtering doesn’t work properly because the values have different types.
 
-**How I found it**
+**How I found it**: I inspected the comparison in matches()
 
-**Cause**
+**Cause**: It allowed for automatic type conversion.
 
-**Fix**
+**Fix**: Change == to === so that it is matching types aswell
 
-**Lecture**
+**Lecture**: lecture 7
 
 
 ## Fault 6
 
-**Symptom**
+**Symptom**: trails were not appearing in the correct distance order.
 
-**How I found it**
+**How I found it**: I got a hint from the checker, and after inputting multiple trails onto the site i figured it out.
 
-**Cause**
+**Cause**: The default sort does not compare the values properly and the sort modifies the original array
 
-**Fix**
+**Fix**: Used a different comparing system and used a copy of the array.
 
-**Lecture**
+**Lecture** lcture 9
 
 
 ## Fault 7
@@ -93,7 +93,7 @@ Copy the block as many times as you need.
 
 **Fix**
 
-**Lecture**
+**Lecture**: lecture 13
 
 
 ## Fault 8
@@ -106,7 +106,7 @@ Copy the block as many times as you need.
 
 **Fix**
 
-**Lecture**
+**Lecture** lecture 14
 
 
 ## One more thing
