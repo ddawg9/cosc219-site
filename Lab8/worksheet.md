@@ -85,26 +85,26 @@ Copy the block as many times as you need.
 
 ## Fault 7
 
-**Symptom**
+**Symptom**: Trail names are inserted as html
 
-**How I found it**
+**How I found it**: I struggled so I used the checker a to find it and looking at it I figured it out the issue with it.
 
-**Cause**
+**Cause**: It thinks the strings are html so someone may put malicious html text into it
 
-**Fix**
+**Fix**: Created seperate elements and used textContent to safely insert the trail info
 
 **Lecture**: lecture 13
 
 
 ## Fault 8
 
-**Symptom**
+**Symptom**: The page reloads and resets.
 
-**How I found it**
+**How I found it**: It took me a while, I used the check html and the fact it kept refreshing gave me a hint. I eventually found it by clicking apply and I saw it refresh.
 
-**Cause**
+**Cause**: The default behaviour was not prevented.
 
-**Fix**
+**Fix: I added an event to prevent the default before apply() was called.**
 
 **Lecture** lecture 14
 
@@ -113,5 +113,9 @@ Copy the block as many times as you need.
 
 **Which fault took you longest, and why?**
 
+Fault 8 took me the longest because it took me a while to figure out what was going wrong and why.
+
 **Which one would you never have found without the checker?**
+
+I don’t think I would have found fault seven without the checker because something that seems that small would not cross my mind.
 
