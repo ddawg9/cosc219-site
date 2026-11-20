@@ -15,7 +15,7 @@ Copy the block as many times as you need.
 
 **Fix:** Changed h3 to h2.
 
-**Lecture: add after**
+**Lecture: lecture 2**
 
 
 ## Fault 2
@@ -28,7 +28,7 @@ Copy the block as many times as you need.
 
 **Fix**: added a label for for the search input.
 
-**Lecture** add after
+**Lecture** lecture 3
 
 
 ## Fault 3
