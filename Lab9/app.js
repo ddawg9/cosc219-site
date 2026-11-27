@@ -18,8 +18,10 @@ import { fetchTrail, delay } from "./api.js";
    Promise, so trail.name is undefined — with no error to tell you.
    ---------------------------------------------------------------------- */
 
-export async function getTrailName(id) {
-
+export async function getTrailName(id) 
+{
+  const trail = await fetchTrail(id);
+  return trail.name;
 }
 
 
@@ -38,8 +40,10 @@ export async function getTrailName(id) {
    There is a timing test. Get this wrong and it fails.
    ---------------------------------------------------------------------- */
 
-export async function getTrailNames(ids) {
-
+export async function getTrailNames(ids) 
+{
+  const promises = ids.map(id => getTrailName(id));
+  return await Promise.all(promises);
 }
 
 
@@ -55,8 +59,16 @@ export async function getTrailNames(ids) {
    code. That is most of the reason async/await exists.
    ---------------------------------------------------------------------- */
 
-export async function getTrailSafe(id) {
-
+export async function getTrailSafe(id) 
+{
+  try 
+  {
+    return await fetchTrail(id);
+  } 
+  catch 
+  {
+    return null;
+  }
 }
 
 
@@ -73,8 +85,15 @@ export async function getTrailSafe(id) {
    .status of "fulfilled" or "rejected".
    ---------------------------------------------------------------------- */
 
-export async function loadSome(ids) {
+export async function loadSome(ids) 
+{
+  const results = await Promise.allSettled(ids.map(id => fetchTrail(id)));
 
+  const loaded = results.filter(result => result.status === "fulfilled").map(result => result.value.name);
+
+  const failed = results.filter(result => result.status === "rejected").length;
+
+  return { loaded, failed };
 }
 
 
@@ -89,8 +108,14 @@ export async function loadSome(ids) {
    delay(ms) is provided in api.js.
    ---------------------------------------------------------------------- */
 
-export async function withTimeout(promise, ms) {
-
+export async function withTimeout(promise, ms) 
+{
+  return await Promise.race([
+    promise,
+    delay(ms).then(() => {
+      throw new Error("Timed out");
+    })
+  ]);
 }
 
 
@@ -110,6 +135,16 @@ export async function withTimeout(promise, ms) {
    This one is not async at all.
    ---------------------------------------------------------------------- */
 
-export function uiState({ loading, error, items }) {
+export function uiState({ loading, error, items }) 
+{
+  if (loading) 
+    return "loading";
 
+  if (error) 
+    return "error";
+
+  if (!items || items.length === 0) 
+    return "empty";
+
+  return "loaded";
 }
